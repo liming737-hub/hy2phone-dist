@@ -56,6 +56,7 @@ public class Hy2Service extends Service {
             n = new Notification.Builder(this, chId)
                     .setContentTitle("Hy2Phone 运行中")
                     .setContentText("hysteria2 代理服务已启动")
+                    .setSmallIcon(R.drawable.ic_icon)
                     .setContentIntent(pi)
                     .build();
         }
