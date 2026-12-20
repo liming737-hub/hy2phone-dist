@@ -65,6 +65,8 @@ public class Hy2Service extends Service {
     private synchronized void startServer() {
         if (running) return;
         try {
+            startForegroundNotif();
+
             File conf = Hy2.writeConfig(this);
             File log = Hy2.logFile(this);
             String bin = Hy2.binaryPath(this);
@@ -91,11 +93,13 @@ public class Hy2Service extends Service {
             running = true;
             startTime = System.currentTimeMillis();
 
-            PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
-            wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "hy2phone:svc");
-            wakeLock.acquire();
-
-            startForegroundNotif();
+            try {
+                PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
+                wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "hy2phone:svc");
+                wakeLock.acquire();
+            } catch (Exception e) {
+                logErr(e);
+            }
 
             watcher = new Thread(() -> {
                 try {
